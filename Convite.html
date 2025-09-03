@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quer sair comigo dia 12?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #f8f9fa;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 50px;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #sim {
+      background-color: #28a745;
+      color: white;
+    }
+
+    #nao {
+      background-color: #dc3545;
+      color: white;
+      position: absolute;
+      transition: all 0.5s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quer sair comigo dia 12?</h1>
+  <a id="sim" href="https://wa.me/5522999330786?text=Sim,%20eu%20quero%20sair%20com%20vc%20%3C3">
+    <button id="sim">Sim</button>
+  </a>
+  <button id="nao">Não</button>
+
+  <script>
+    const naoBtn = document.getElementById("nao");
+
+    function reposicionarBotao() {
+      const larguraJanela = window.innerWidth - naoBtn.offsetWidth;
+      const alturaJanela = window.innerHeight - naoBtn.offsetHeight;
+
+      const novaX = Math.floor(Math.random() * larguraJanela);
+      const novaY = Math.floor(Math.random() * alturaJanela);
+
+      naoBtn.style.left = novaX + "px";
+      naoBtn.style.top = novaY + "px";
+    }
+
+    function piqueEsconde() {
+      naoBtn.classList.add("hidden");
+
+      setTimeout(() => {
+        reposicionarBotao();
+        naoBtn.classList.remove("hidden");
+      }, 800); // tempo escondido
+    }
+
+    // inicia em posição aleatória
+    reposicionarBotao();
+
+    // sempre que o mouse chega perto, ele some e aparece em outro canto
+    naoBtn.addEventListener("mouseover", piqueEsconde);
+    naoBtn.addEventListener("click", piqueEsconde);
+
+    // também se move sozinho de tempos em tempos
+    setInterval(piqueEsconde, 3000);
+  </script>
+</body>
+</html>
